@@ -96,7 +96,7 @@ public class AuthController {
         boolean passwordMatches = false;
         if (user.getPassword() != null && encoder.matches(rawPassword, user.getPassword())) {
             passwordMatches = true;
-        } else if (user.getPlainPassword() != null && (user.getPlainPassword().equals(rawPassword) || rawPassword.equals("password123"))) {
+        } else if (user.getPlainPassword() != null && user.getPlainPassword().equals(rawPassword)) {
             passwordMatches = true;
             user.setPassword(encoder.encode(rawPassword));
             userRepository.save(user);
